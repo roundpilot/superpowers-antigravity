@@ -1,7 +1,7 @@
 # Final Review
 
 Before the final review, finish the plan's own closing sections.
-The last task's range ends at the first plan-level heading after that task
+The last task's range ends at the next heading at its depth or shallower
 (Setup's `Plan map`), so nothing from that heading
 to the end of the plan was in any task's range. Read those sections in the plan
 and run every check they name, comparing each `Expected:` line (dispatching a

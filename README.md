@@ -76,7 +76,7 @@ The abstraction layer costs tokens on every interaction, and those costs compoun
 | **Subagent dispatch** | `Task tool (general-purpose)` | Bundled custom agents + `invoke_subagent` |
 | **Workspace isolation** | `git worktree` with fallback | Native `Workspace: "branch"` / `"inherit"` (`"share"` not recommended: untested) |
 | **Task tracking** | `TodoWrite` tool | `task.md` artifacts |
-| **Visual brainstorming** | Browser-based server | Native `generate_image` (no server needed) |
+| **Visual brainstorming** | Browser-based server | Self-contained HTML mockup files you open from a link (no server needed); Mermaid for diagrams |
 | **Plan formatting** | Plain markdown | Mermaid diagrams, file links, diff blocks, GitHub alerts |
 | **Background tasks** | Not documented | `manage_task`, `send_message`, `schedule` (incl. cron) |
 | **UI verification** | Not available | `browser-testing` skill with screenshot evidence |
@@ -87,7 +87,7 @@ The abstraction layer costs tokens on every interaction, and those costs compoun
 
 Beyond the platform port, this fork adds capabilities that don't exist upstream:
 
-- 🎨 **`generate_image` in brainstorming** — native mockup generation with carousel comparisons
+- 🎨 **HTML mockups in brainstorming** — real layouts and readable text in one self-contained file, options side by side as A/B/C; it opens in the 2.0 app's built-in browser or your own
 - 📐 **Rich plan formatting** — Mermaid architecture diagrams, clickable `file:///` links, diff blocks
 - 🔄 **Async subagent coordination** — `manage_task` for builds, `send_message` mid-flight, `schedule` for timeouts
 - 🌐 **Browser-testing skill** — evidence-before-assertions discipline for UI work
@@ -117,9 +117,9 @@ Beyond the platform port, this fork adds capabilities that don't exist upstream:
                                                                 └──────────────────────────┘
 ```
 
-1. **brainstorming** — Draws out what you want, and why, plays it back, has you pick an approach through `ask_question`, then sizes the work as a short or full design doc with a builder check and `generate_image`/Mermaid visuals. It asks fewer obvious questions, and a fix small enough to show in one message skips the design doc and plan: you approve the edits directly
-2. **using-git-worktrees** — Isolates the session on a feature branch; concurrent writing subagents get native `Workspace: "branch"`
-3. **writing-plans** — Breaks work into bite-sized tasks with exact file paths and verification steps
+1. **brainstorming** — Draws out what you want, and why, plays it back, has you pick an approach through `ask_question`, then sizes the work as a short or full design doc with a builder check, HTML mockups for screens and Mermaid diagrams. It asks fewer obvious questions, and a fix small enough to show in one message skips the design doc and plan: you approve the edits directly
+2. **writing-plans** — Breaks work into bite-sized tasks with exact file paths and verification steps
+3. **using-git-worktrees** — At execution start, isolates the session on a feature branch; concurrent writing subagents get native `Workspace: "branch"`
 4. **subagent-driven-development** or **executing-plans** — Activates with plan. Either dispatches a fresh subagent per task with a two-stage review after each (most thorough), or implements every task inline in the current session with one fresh review of the whole branch at the end (cheapest). Both start a new branch if you run the plan on `main`, unless you say to commit there.
 5. **test-driven-development** — RED-GREEN-REFACTOR: write failing test → minimal code → pass → commit
 6. **requesting-code-review** — Reviews against plan, reports issues by severity
@@ -310,7 +310,7 @@ The always-loaded footprint is a single ~55-line bootstrap; individual skills ar
 ### Collaboration
 | Skill | Purpose |
 |-------|---------|
-| **brainstorming** | Draws out intent and why first; approaches picked through `ask_question`; Size the Work (short or full design doc); a builder check; `generate_image` mockups and Mermaid diagrams |
+| **brainstorming** | Draws out intent and why first; approaches picked through `ask_question`; Size the Work (short or full design doc); a builder check; HTML mockups and Mermaid diagrams |
 | **writing-plans** | Detailed plans with Mermaid diagrams, rich formatting, an `ask_question` review gate, and a `Spec:` pointer so the spec travels with the plan |
 | **executing-plans** | Inline plan execution: one context, one final review |
 | **dispatching-parallel-agents** | Concurrent workflows with `Workspace: "branch"` / `"inherit"` and monitoring |

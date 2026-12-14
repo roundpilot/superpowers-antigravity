@@ -4,9 +4,10 @@ Part of superpowers:executing-plans. Follow it in Setup, before your first
 edit: every commit of this plan lands on the branch you are on.
 
 **Branch before your first edit.** Run `git branch --show-current`. If it
-prints `main` or `master`, create a branch for this plan before touching
-any file (a worktree via superpowers:using-git-worktrees, or at least
-`git switch -c <plan-file-basename>`), and make every commit there. This
+prints `main` or `master`, start a new feature branch for this plan before
+touching any file, in place (`git switch -c <plan-file-basename>`; see
+superpowers:using-git-worktrees: you need no worktree), and make every
+commit there. This
 is not a stop: it needs no permission, so do it and keep going. Commit on
 main only when your human partner has said in so many words to work on
 main. "Execute the plan", "implement it" and "go ahead" are requests to do

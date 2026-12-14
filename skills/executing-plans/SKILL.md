@@ -129,7 +129,7 @@ and the new one resumes from the same ledger.
 
 - Each plan owns a workspace: a git-ignored directory under `<repo-root>/.superpowers/sdd/`, home to every file for THIS plan — its ledger. Another plan's directory is never yours to read or write. Resolve it at skill start:
   1. Write the plan's path the way the ledger names it: relative to the repository root (`git rev-parse --show-toplevel`), with forward slashes, or absolute if the plan lives outside the repository. Normalize a ledger's first line the same way before you compare it, and on Windows compare without regard to case.
-  2. Try `.superpowers/sdd/<plan-basename>/`, then `<plan-basename>-<name of the plan's parent directory>/`, then that name with `-2`, `-3`, … appended. A candidate is yours if it has no `progress.md`, or if its `progress.md` first line names your plan; one whose first line names another plan belongs to that plan — try the next.
+  2. Try `.superpowers/sdd/<plan-basename>/`, then `<plan-basename>-<name of the plan's parent directory>/`, then that name with `-2`, `-3`, … appended. A candidate that exists as a file is not a workspace: stop and tell your human partner. A directory candidate is yours if it has no `progress.md`, or if its `progress.md` first line names your plan; one whose first line names another plan belongs to that plan — try the next.
   3. Create and extend files here with your file tools, never with shell redirection: create `progress.md` with `write_to_file`, and append each ledger line with `replace_file_content` anchored on the ledger's current last line — never rewrite the whole ledger. If a directory is missing, create each level with the shell's own command and retry. Then, if `<repo-root>/.superpowers/.gitignore` does not exist, create it with the single line `*`.
   4. If the platform refuses to read or write the ledger (the IDE's strict mode hides git-ignored files), keep the ledger in the task.md artifact instead; if that is refused too, keep the ledger lines in your messages. Either way, tell your human partner at the start that another executor, or another conversation, cannot resume from it.
 - Check for this plan's ledger at `<workspace>/progress.md`. If its first
@@ -146,7 +146,7 @@ and the new one resumes from the same ledger.
   deferred minors are not in git: they are lost.
 - A task whose last line is a `dispatched` line or a fix round was mid-loop under superpowers:subagent-driven-development, and its implementer may still be running in this checkout. If you have a subagent tool, list your subagents (`manage_subagents`) and stop that implementer before you touch the task; if it is not in your list, ask your human partner once whether it has stopped. Its commits after the ledgered base are work done: read them (`git log`) and build on them — do not redo them.
 
-Read the plan once, note its context and Global Constraints, and create a task.md artifact (`write_to_file` with `IsArtifact: true` and the task type in `ArtifactMetadata`) with one line per task — it belongs with your other artifacts, never in the repository or under `scratch/`. Ledger the plan map — `Plan map: Task 1 L<first>-<last>; Task 2 L<first>-<last>; …; header L1-<last>` — from the lines where the plan's task headings start: from your read, or from `git grep -n --no-index -E "^#+[[:space:]]+Task[[:space:]]+[0-9]+" -- <plan>`, ignoring matches inside code fences. The header is the lines above the first Task heading. The last task ends before the next heading at its depth or shallower; the plan's closing sections are in no task's range. If the plan file changes during the run, map it again and ledger the new map.
+Read the plan once, note its context and Global Constraints, and create a task.md artifact (`write_to_file` with `IsArtifact: true` and the task type in `ArtifactMetadata`) with one line per task — it belongs with your other artifacts, never in the repository or under `scratch/`. Ledger the plan map — `Plan map: Task 1 L<first>-<last>; Task 2 L<first>-<last>; …; header L1-<last>` — from the lines where the plan's task headings start: from your read, or from `git grep -n --no-index -E "^#+[[:space:]]+Task[[:space:]]+[0-9]+" -- <plan>`, ignoring matches inside code fences. The header is the lines above the first Task heading. Every task ends before the next heading at its Task heading's depth or shallower, or at the end of the file, so a `## Phase 2` heading between tasks, and the plan's closing sections, are in no task's range. If the plan file changes during the run, map it again and ledger the new map.
 If the plan names a Spec, read that too: the spec is the
 authority the plan argues from, and conflicts inside the plan resolve
 against it. A plan with no reachable spec gets a ledger note saying so —
@@ -221,7 +221,7 @@ A failing run records nothing; the task is not complete. When it records, mark t
 ## Final Review
 
 Before the final review, finish the plan's closing sections. The last
-task's brief ends at the first plan-level heading after it (the plan
+task's brief ends at the next heading at its depth or shallower (the plan
 map), so nothing from there on is in any brief. Read those sections
 and run every check they name, comparing each `Expected:` line; fix any
 failure like a failing step before starting the review. Plan-authoring
@@ -233,36 +233,7 @@ Compute MERGE_BASE — the commit the branch started from, `git merge-base <base
 
 **Without a subagent tool:** read the reviewer's instructions — the plugin's `agents/final-reviewer.md` and code-reviewer.md as filled for a whole-branch review — and perform that review yourself over `git diff MERGE_BASE..HEAD`, as a separate pass after the last task's ledger line. Write `Final review: self-review (no subagent tool)` to the ledger, and say so in your final message: a self-review by the author is weaker than a fresh reviewer, and your human partner decides whether that is enough before merge.
 
-Sort the findings before you act on any of them. The reviewer's severity
-labels are advice; the gate is yours. Its "Declined to judge" list is
-yours too: every line there is a ruling you make and ledger, exactly like
-a plan conflict — `Final: Ruling: <behavior the reviewer set aside> —
-<what a reasonable person using this software gets, and why that stands
-or why it is now a finding> — <cost if wrong>`. Re-grade first, by effect: the
-spec is a vision document, and a finding's grade is what a reasonable
-person using this software gets if it ships, not whether the spec names
-the input that triggers it — a reviewer who set a finding at Minor
-because the spec was silent has graded the spec, not the effect. Then:
-
-- **Critical and Important** enter the fix pass.
-- **Minor** goes to the ledger as `Final: minor (deferred): <one-liner>`
-  and to your final message under "Deferred minors". Minors never enter
-  the fix pass, and never become rulings — a ruling is a decision about a
-  conflict, not a note that you declined a polish suggestion.
-
-Fix the Critical and Important findings yourself — you are the
-implementer here — in ONE pass. Each fix is verified by TDD, not by a
-second reviewer: write the test that reproduces the finding, watch it
-fail, make it pass, then run the whole suite. Record each in the ledger as
-`Final: fixed <finding> — <test name> RED→GREEN, suite <N>/<N>`. A fix
-without a test that failed first is not verified; a suite that is not
-green after the pass means the pass is not over. Do not dispatch a
-re-review: it would re-read a diff whose covering tests already answer
-"addressed" and whose suite run already answers "broke nothing".
-
-A finding you decide not to fix is a ruling — `Final: Ruling: <finding> —
-<why the code stands> — <cost if wrong>` — and reaches your human partner
-in the rulings list. There is no second fix pass.
+Read `references/final-fixes.md` with `view_file` now, before you act on any finding.
 
 ## Finish
 

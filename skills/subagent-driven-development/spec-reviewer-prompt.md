@@ -11,7 +11,7 @@ Review spec compliance for Task {N}: {TASK_NAME}
 
 ## What Was Requested
 
-The requirements are `{PLAN_PATH}` lines {START}-{END}. Read exactly that range with `view_file` before anything else. Its first line is the `Task {N}` heading; if it is not, stop and report NEEDS_CONTEXT.
+The requirements are `{PLAN_PATH}` lines {START}-{END}, under the plan header's Global Constraints, which bind every task. Read the plan header, lines 1-{HEADER_END}, and then exactly that range with `view_file` before anything else. Check the diff against both: a change that breaks a Global Constraint is a finding even when the task range is met. The task range's first line is the `Task {N}` heading; if it is not, stop and report NEEDS_CONTEXT.
 
 ## What Implementer Claims They Built
 
@@ -30,4 +30,5 @@ Fetch the commits and diff yourself: `git log {BASE_SHA}..{HEAD_SHA}` (full comm
 - `{HEAD_SHA}` — your checkout's HEAD after the implementer reported DONE, or after you committed its reported work
 - `{PLAN_PATH}` — the plan's absolute path
 - `{START}`, `{END}` — the task's first and last line, from the ledger's `Plan map:`
-- For a plan outside the repository, or one `git check-ignore <plan>` prints, replace the range paragraph with the task's complete text, pasted
+- `{HEADER_END}` — the header's last line, from the ledger's `Plan map:`
+- For a plan outside the repository, or one `git check-ignore <plan>` prints, replace the range paragraph with the plan header and the task's complete text, pasted

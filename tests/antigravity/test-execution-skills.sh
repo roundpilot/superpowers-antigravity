@@ -73,7 +73,7 @@ check_E2() {
 }
 check_E3() {
   local t
-  for t in 'mkdir -p' 'printf' 'rm -rf' '2>&1' ' && ' '$('; do must_lack skills/executing-plans/SKILL.md "$t"; done
+  for t in 'mkdir -p' 'printf' 'rm -rf' '2>&1' ' && ' '$('; do must_lack skills/executing-plans "$t"; done
   for t in 'mkdir -p' 'printf' 'rm -rf' '2>&1' ' && ' '$('; do must_lack skills/subagent-driven-development "$t"; done
   verdict E3 'no executor contains a banned shell token'
 }
@@ -137,7 +137,7 @@ check_E7() {
 }
 check_E9() {
   local t
-  for t in list_dir grep_search find_by_name define_subagent; do must_lack skills/executing-plans/SKILL.md "$t"; done
+  for t in list_dir grep_search find_by_name define_subagent; do must_lack skills/executing-plans "$t"; done
   for t in list_dir grep_search find_by_name define_subagent; do must_lack skills/subagent-driven-development "$t"; done
   verdict E9 'no executor names a retired or excluded tool'
 }

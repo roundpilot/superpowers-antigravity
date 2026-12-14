@@ -126,7 +126,7 @@ a ledger file, not only in the task.md artifact. If your tools include a step ch
 
 - Each plan owns a workspace: a git-ignored directory under `<repo-root>/.superpowers/sdd/`, home to every file for THIS plan — its ledger. Another plan's directory is never yours to read or write. Resolve it at skill start:
   1. Write the plan's path the way the ledger names it: relative to the repository root (`git rev-parse --show-toplevel`), with forward slashes, or absolute if the plan lives outside the repository. Normalize a ledger's first line the same way before you compare it, and on Windows compare without regard to case.
-  2. Try `.superpowers/sdd/<plan-basename>/`, then `<plan-basename>-<name of the plan's parent directory>/`, then that name with `-2`, `-3`, … appended. A candidate is yours if it has no `progress.md`, or if its `progress.md` first line names your plan; one whose first line names another plan belongs to that plan — try the next.
+  2. Try `.superpowers/sdd/<plan-basename>/`, then `<plan-basename>-<name of the plan's parent directory>/`, then that name with `-2`, `-3`, … appended. A candidate that exists as a file is not a workspace: stop and tell your human partner. A directory candidate is yours if it has no `progress.md`, or if its `progress.md` first line names your plan; one whose first line names another plan belongs to that plan — try the next.
   3. Create and extend files here with your file tools, never with shell redirection: create `progress.md` with `write_to_file`, and append each ledger line with `replace_file_content` anchored on the ledger's current last line — never rewrite the whole ledger. If a directory is missing, create each level with the shell's own command and retry. Then, if `<repo-root>/.superpowers/.gitignore` does not exist, create it with the single line `*`.
   4. If the platform refuses to read or write the ledger (the IDE's strict mode hides git-ignored files), keep the ledger in the task.md artifact instead; if that is refused too, keep the ledger lines in your messages. Either way, tell your human partner at the start that another executor, or another conversation, cannot resume from it.
 - Check for this plan's ledger at `<workspace>/progress.md`. If its first
@@ -164,7 +164,7 @@ a Spec, read that too: the spec is the authority the plan argues from, and
 conflicts inside the plan resolve against it. A plan with no reachable spec
 gets a ledger note saying so — rulings made without one are provisional.
 
-Ledger a `Plan map:` of the task-heading lines — each task's first and last line, taken from your read or from `git grep -n --no-index -E "^#+[[:space:]]+Task[[:space:]]+[0-9]+" -- <plan>` — plus `header L1-<last>`, the lines above the first Task heading, and remap it if the plan changes. The last task ends before the next heading at its depth or shallower; the plan's closing sections are in no task's range. Implementers and spec reviewers get their task as that line range of the plan's absolute path, not as pasted text, implementers the header range too (its Global Constraints bind every task); interfaces from earlier tasks, rulings and parked-finding pointers are still pasted. Paste the header and the task's full text instead when the plan lives outside the repository or `git check-ignore <plan>` prints its path.
+Ledger a `Plan map:` of the task-heading lines — each task's first and last line, taken from your read or from `git grep -n --no-index -E "^#+[[:space:]]+Task[[:space:]]+[0-9]+" -- <plan>` — plus `header L1-<last>`, the lines above the first Task heading, and remap it if the plan changes. Every task ends before the next heading at its Task heading's depth or shallower, or at the end of the file, so a `## Phase 2` heading between tasks, and the plan's closing sections, are in no task's range. Implementers and spec reviewers get their task as that line range of the plan's absolute path, not as pasted text, plus the header range (its Global Constraints bind every task); interfaces from earlier tasks, rulings and parked-finding pointers are still pasted. Paste the header and the task's full text instead when the plan lives outside the repository or `git check-ignore <plan>` prints its path.
 
 ### Pre-Flight Plan Review
 
@@ -242,17 +242,7 @@ Read `references/finish.md` with `view_file` now.
 
 ## Common Rationalizations
 
-| Excuse | Reality |
-|--------|---------|
-| "Close enough on spec compliance" | Reviewer found spec gaps = not done. Fix or hit the cap and adjudicate — those are the only exits. |
-| "I'll fix it myself, dispatching is overhead" | Controller fixes pollute your context and skip review. Resume the implementer with `send_message`. |
-| "One more round will converge" | Past the cap, rounds don't converge — the failure is structural. Adjudicate and route. |
-| "The reviewer will just find something new anyway" | Scoped re-reviews verify fixes; they cannot wander. New findings on untouched code go to the ledger, not the loop. |
-| "This finding is obviously wrong, I'll drop it" | You adjudicate only at the cap, and every ruling is a ledger entry. Silent discards are forbidden. |
-| "The fix was small, skip the re-review" | Unreviewed fixes are how regressions land. Every round ends with a scoped re-review. |
-| "Reviews slow the loop down" | The loop without reviews is just unverified churn. Reviews are the loop's brakes and steering. |
-| "Ledger bookkeeping is overhead" | The ledger is what survives compaction. Controllers without one have re-dispatched entire completed task sequences. |
-| "The implementer spawned its own reviewer — free extra assurance" | It's a duplicate seat reviewing the same diff; the task review is the gate. A worker-spawned reviewer is a defect to flag, not rigor. |
+Read `references/common-rationalizations.md` with `view_file` now.
 
 ## Prompt Templates
 

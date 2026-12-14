@@ -127,8 +127,8 @@ Use words an agent would search for:
 **Problem:** Skills injected at session start load into every conversation, and every token in an on-demand `SKILL.md` competes with conversation history once loaded.
 
 **Size limits:**
-- **Every-session / bootstrap skills:** Aim for `<500 words` (`wc -w path/to/skill/SKILL.md`) — they load into every conversation, so every line pays rent on every session.
-- **On-demand `SKILL.md` files:** Keep under 24,000 bytes (`wc -c path/to/skill/SKILL.md`), the size `agy plugin validate` warns at. In the Superpowers repository, `tests/skill-size/test-skill-size.sh` enforces this ceiling for every skill.
+- **Every-session / bootstrap skills:** Aim for `<500 words` (count them with your editor or any word counter) — they load into every conversation, so every line pays rent on every session.
+- **On-demand `SKILL.md` files:** Keep under 24,000 bytes (check the file size in your file browser or editor), the size `agy plugin validate` warns at. In the Superpowers repository, `tests/skill-size/test-skill-size.sh` enforces this ceiling for every skill.
 - Move heavy reference material or conditional workflows into `references/` so the agent reads them fresh from disk only at the step that needs them.
 - Write only what the agent would not know or do without being told.
 
@@ -172,13 +172,7 @@ You: Searching...
 - Don't include multiple examples of same pattern
 
 **Verification:**
-```bash
-# Every-session / bootstrap skills: aim for <500 words
-wc -w path/to/bootstrap-skill/SKILL.md
-
-# Every SKILL.md must stay under 24,000 bytes
-wc -c path/to/skill/SKILL.md
-```
+Every-session / bootstrap skills: aim for under 500 words. Every `SKILL.md`: under 24,000 bytes. `agy plugin validate` reports a skill that is too large.
 
 **Name by what you DO or core insight:**
 - ✅ `condition-based-waiting` > `async-test-helpers`

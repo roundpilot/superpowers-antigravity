@@ -11,7 +11,8 @@
 * Spec commits name the exact file, leaving other staged changes alone.
 * Both executors start a new branch when a plan runs on main.
 * Implementers read the plan's goal and global constraints with every task.
-* The last task's brief stops at the next plan-level heading.
+* Every task ends at the next heading of the same or shallower depth.
+* Spec reviewers also check the plan's global constraints.
 * Both executors run the plan's closing checks before the final review.
 * Reviewers read full commit messages, not just subject lines.
 * The ledger records the test command's exit status.
@@ -24,12 +25,28 @@
 * Writing-plans leaves the executor choice open and names files by path only.
 * The sample commit message drops the `feat:` prefix.
 * Diagnosing guards against prompt injection and can comment on a matching issue.
+* Diagnosing scrubs before showing a draft and searches with generic terms.
+* Requesting-code-review no longer repeats the per-task review inside the executors.
+* Systematic-debugging and the graph renderer get upstream's small fixes.
+* README: the workflow lists writing-plans before the worktree, as upstream.
 * Writing-skills states the `name` and description limits.
+
+### Changes
+
+* Brainstorming shows screens as self-contained HTML mockups instead of generated images.
+* Mockups open from a link, in the built-in browser or your own.
+* Options sit side by side as A, B or C; you answer in chat.
+* `generate_image` stays for mood and illustration; Mermaid stays for diagrams.
 
 ### Fixes
 
 * The retired `hooks/purity-check.sh` stub is gone, as announced in v7.0.2.
-* To stay within 24 KB, executing-plans moved pre-flight and branch-guard text to references.
+* If a `hooks.json` still points at that stub, delete it.
+* Finishing also protects saved diagnosis cases before removing a worktree.
+* Parallel `branch` agents get the base-commit check for your local commits.
+* Finishing's stop message fits discards too and never commits to a deleted branch.
+* A file blocking a plan workspace path now stops setup with a message.
+* To stay within 24 KB, both executors moved some sections into reference files.
 
 ### Platform Notes
 
@@ -38,16 +55,17 @@
 * Built-in skills no longer count against the customization budget (CLI 1.5.30).
 * App 2.39 merged the Default and Request Review permission presets.
 * The IDE groups subagent launches in 2.10; this plugin's IDE dispatch is untested.
-* The platform reference records docs to 2.0 2.40.0 and CLI 1.5.30.
+* The platform reference records docs to 2.0 2.40.0, CLI 1.5.30 and IDE 2.10.0.
 
 ### Not Ported from Upstream v7.0.2 to v7.1.0
 
-* Visual-companion server, launcher and page fixes: the fork has no companion server.
+* Visual-companion server, launcher and page fixes: the fork uses HTML mockup files instead.
 * Saved brainstorm session checks: the fork saves no brainstorm sessions.
 * Helper-script fixes (task brief, workspace, review package): the fork has no scripts.
 * Other harnesses' reference files, packaging and tests: Antigravity only.
 * The worktree ignore-check and zsh `path` fixes: the fork has no matching step.
 * The test log filename in the ledger: the fork keeps no test log.
+* Session-start hook fixes: the fork ships no session hook.
 
 ## v7.0.2.1 (2026-11-27)
 

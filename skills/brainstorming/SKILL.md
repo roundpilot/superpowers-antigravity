@@ -213,8 +213,8 @@ companion (below) when the look itself is theirs to decide:
 - options that would look different from each other
 - a structure that's easier to see than read: a diagram, a timeline, a map
 
-Use `generate_image` for mockups to react to and side-by-side options,
-and Mermaid for flows and structures. A throwaway prototype is a spike.
+Use an HTML mockup for screens and side-by-side options, and Mermaid
+for flows and structures. A throwaway prototype is a spike.
 
 **Spike to feel things out.** Agentic work is waterfall, but very, very
 fast. A quick throwaway build is often the cheapest way to learn what
@@ -239,7 +239,7 @@ or missing.
 Before you send a chunk, check it: does it describe something they'll
 look at, like a page, a screen, a schedule, or a printout? If so, put a
 text sketch next to the description. If the look itself is theirs to
-decide, put a `generate_image` mockup next to it.
+decide, put an HTML mockup next to it.
 
 ## Size the Work
 
@@ -336,17 +336,16 @@ superpowers:writing-plans and no other skill.
 
 ## Visual Companion
 
-Native tools, not a browser: `generate_image` for mockups and side-by-side designs, Mermaid for
-diagrams. No setup and no consent step.
+No server and no setup: an HTML file, Mermaid, and `generate_image`.
 
 **Per question, ask: would they understand this better by seeing it?**
-Mockups, layouts and side-by-side designs go in `generate_image`. Flows and structures go in a
-Mermaid `flowchart` or `sequenceDiagram` block, in chat or in the design document; other Mermaid
-types may not render. Requirements, scope, tradeoffs, and conceptual choices stay in text. A
-question about a UI topic isn't automatically a visual question.
-
-**Revising a mockup:** pass the chosen image in `generate_image`'s `ImagePaths` and describe the
-change, rather than regenerating from scratch.
+Screens, layouts and side-by-side designs go in an HTML mockup: one self-contained file under
+`.superpowers/brainstorm/`, handed over as a clickable link, with options lettered A/B/C for them
+to answer in chat. Read `references/html-mockups.md` before writing the first one. Flows and
+structures go in a Mermaid `flowchart` or `sequenceDiagram` block, in chat or in the design
+document; other Mermaid types may not render. `generate_image` is for mood and illustration, not
+UI. Requirements, scope, tradeoffs, and conceptual choices stay in text. A question about a UI
+topic isn't automatically a visual question.
 
 **If `generate_image` is unavailable or fails** (some Enterprise regions have no image
-generation), describe the layout in text or Mermaid and carry on.
+generation), use an HTML mockup or describe it in text and carry on.

@@ -67,15 +67,15 @@ If it prints anything, the worktree cannot be cleaned up until your human
 partner decides what happens to those files (see Step 6). Tests and the
 chosen integration can still go ahead.
 
-Superpowers' own plan workspaces ignore themselves, so `git status` omits
+Superpowers' own plan workspaces and saved diagnosis cases ignore themselves, so `git status` omits
 them and Step 6's `git worktree remove` deletes them without refusing.
 From the top of the worktree, check for surviving files there too:
 
 ```
-git status --porcelain --ignored -uall -- .superpowers/sdd
+git status --porcelain --ignored -uall -- .superpowers
 ```
 
-Each printed file (from an unfinished or sibling plan workspace) counts
+Each printed file (from an unfinished or sibling plan workspace, or a saved diagnosis case) counts
 alongside the `git status` listing above and stops cleanup until your
 human partner decides (see Step 6).
 
@@ -227,7 +227,7 @@ Superpowers created this worktree — we own cleanup:
 
 Run the block below only when both Step 2 checks, re-run against
 `<WORKTREE_PATH>` (`git -C "<WORKTREE_PATH>" status --porcelain -uall` and
-`git -C "<WORKTREE_PATH>" status --porcelain --ignored -uall -- .superpowers/sdd`),
+`git -C "<WORKTREE_PATH>" status --porcelain --ignored -uall -- .superpowers`),
 print nothing (`git worktree remove` deletes `.superpowers/` without
 refusing):
 
@@ -243,19 +243,24 @@ uncommitted plans, notes, or scratch work. Stop cleanup here. Leave the
 worktree, its files, and its branch exactly as they are, and ask:
 
 ```
-Merged and tested. I stopped before removing the worktree, because these
-files in <path> were never committed and exist nowhere else (not in git
-history):
+<Merged and tested. | Discard confirmed.> I stopped before removing the
+worktree, because these files in <path> were never committed and exist
+nowhere else (not in git history):
 
 <file list>
 
-a. Commit them to <branch>, then I remove the worktree
+a. Commit them to <branch> and merge again, then I remove the worktree
 b. Move them into <main repo root>, then I remove the worktree
 c. Delete them permanently
 d. Leave the worktree as it is
 
 Which?
 ```
+
+Open with "Merged and tested." after Option 1 and "Discard confirmed."
+after a discard. Offer (a) only after Option 1: a discard force-deletes
+the branch, so committing there would lose the files. After (a), merge
+the branch again and re-run the tests before `git branch -d`.
 
 Act only on the choice they pick. No answer means (d), leave the
 worktree. Never pick (c), delete, for them, and never describe deleted

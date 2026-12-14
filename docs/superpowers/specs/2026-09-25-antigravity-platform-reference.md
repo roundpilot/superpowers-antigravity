@@ -339,6 +339,7 @@ The `subagents` page is tabbed throughout (§0.2): its 2.0 tab documents the dis
 - `send_message` routing by conversation id, auto-wake and shared transcripts [D 2.0 subagents:115-119]. The tool itself is shared [D shared hooks:170-171].
 - `@<subagent> <message>` from the partner [CL CLI 1.2.9]. `/btw` [D 2.0/CLI slash-commands:40].
 - `manage_subagents` lists and kills by `ConversationIds` [D shared hooks:172-173; MO 2.0 ≤2.10.0 2026-08-25 transcript probe].
+- The IDE groups consecutive subagent launches into one row [CL IDE 2.10.0]. Whether the IDE now runs this plugin's bundled agents, which would let subagent-driven-development run there, is untested [U].
 
 ### §3.4 Nesting
 
@@ -469,6 +470,8 @@ Probe record: send_message and manage_task are default components of every subag
   - `antigravity_guide` [CL CLI 1.0.10; CL 2.0 2.2.1; CL IDE 2.5.2];
   - `migrate-workflows` [CL CLI 1.1.22]; `/migrate-workflows` on the IDE [D IDE ide/workflows:5].
 - Workflows are deprecated and retire on 2026-11-01 [D unscoped migration/workflows-to-skills:7], and skills take precedence over same-named workflows [D unscoped migration/workflows-to-skills:205].
+- The 2.0 app also discovers custom skills in `~/.agents/skills`; a skill in `~/.gemini` wins when two share a name [CL 2.0 2.36.0].
+- Built-in skills no longer count against the 20,000-token customization budget, so they no longer crowd out user and plugin skills [CL CLI 1.5.30].
 
 ## §5 Rules
 
@@ -533,6 +536,7 @@ Probe record: send_message and manage_task are default components of every subag
 - Projects: "Reusable skills, MCPs, and hooks are managed globally" under the Project model, and New Worktree Mode isolates concurrent agents [D 2.0 projects:20, :47]. How that interacts with workspace plugin and hook installs is unverified [U] until leg 2d.
 - `agy plugin uninstall` rewrote `~/.gemini/config/config.json` and removed the plugin's `enabled` entry [MO CLI 1.2.17 2026-10-05 LC8 probe 20261005-1426].
 - This fork is installed on the maintainer's 2.0 as a git clone at `~/.gemini/config/plugins/superpowers` (d558e20) whose `plugin.json` carries `version`, and its skills load [MO 2.0 ≤2.10.0 2026-08-25 transcript probe].
+- `agy plugin validate` warns when plugin components sit under dot-prefixed or `__pycache__` paths, which Marketplace bundles drop [CL CLI 1.5.28].
 
 ## §7 Hooks
 
@@ -580,6 +584,7 @@ The hooks page is tabbed only for locations and toggles; its schema and contract
 - Plugin hooks appear in `/hooks` [CL CLI 1.2.3].
 - `hooks.json` was silently dropped under customization budget truncation, now fixed [CL CLI 1.2.4].
 - Agent `hooks:` front matter [CL 2.0 2.17.0] (§3.8).
+- Hooks: the 2.0 app supports Agent Plugins 1.1.0, including portable `hooks.json` hooks [CL 2.0 2.39.0]; a failing user or project pre-tool hook now logs the error and lets the tool run [CL 2.0 2.39.0]; a `PreToolUse` hook that exits 0 with JSON lacking `decision` now defaults to allow instead of deny [CL CLI 1.5.30].
 
 ### §7.5 Precedence
 
@@ -675,14 +680,6 @@ The plugin ships no hook: no `hooks.json` at the plugin root and no user-facing 
 - CLI Auto mode reads files outside the workspace without asking [CL CLI 1.5.14], and creates or edits files there without asking when the file is inside a version-controlled repository or the change only adds content [CL CLI 1.5.16].
 - Plugins failed to load on Windows when the workspace and the Antigravity configuration directory were on different drives; fixed [CL CLI 1.5.18], and in the 2.0 app [CL 2.0 2.36.0].
 - The Default and Request Review presets are now one default Request Review preset, beside Auto and Turbo [CL 2.0 2.39.0].
-- The 2.0 app also discovers custom skills in `~/.agents/skills`; a skill in `~/.gemini` wins when two share a name [CL 2.0 2.36.0].
-- Built-in skills no longer count against the 20,000-token customization budget, so they no longer crowd out user and plugin skills [CL CLI 1.5.30].
-- Hooks: the 2.0 app supports Agent Plugins 1.1.0, including portable `hooks.json` hooks [CL 2.0 2.39.0]; a failing user or project pre-tool hook now logs the error and lets the tool run [CL 2.0 2.39.0]; a `PreToolUse` hook that exits 0 with JSON lacking `decision` now defaults to allow instead of deny [CL CLI 1.5.30].
-- `agy login` and `agy logout` exist as top-level commands; `agy login --status` exits 0 when signed in and 1 otherwise, and sign-in falls back to a paste code over SSH or on headless Linux [CL CLI 1.5.28].
-- `/codesearch` (aliases `/cs`, `/search`) was removed [CL CLI 1.5.28]; no skill uses it.
-- `agy plugin validate` warns when plugin components sit under dot-prefixed or `__pycache__` paths, which Marketplace bundles drop [CL CLI 1.5.28].
-- `agy usage --json` returns each model group's 5-hour and weekly buckets with `remaining_fraction` and `reset_time` [MO CLI 1.5.26 2026-12-03].
-- The IDE groups consecutive subagent launches into one row [CL IDE 2.10.0]. Whether the IDE now runs this plugin's bundled agents, which would let subagent-driven-development run there, is untested [U].
 
 ## §10 Transcripts and session data
 
@@ -748,7 +745,7 @@ The plugin ships no hook: no `hooks.json` at the plugin root and no user-facing 
   - `/diff` with VCS, Turn and Commit modes, and line comments that steer the agent [D CLI cli/commands/diff:7, :27];
   - `/tasks` [D CLI subagents:200-212];
   - `/fork` (alias `/branch`) and `/resume` [D CLI cli/conversations:19-40];
-  - `/codesearch` [D CLI cli/commands/codesearch:3-7];
+  - `/codesearch` [D CLI cli/commands/codesearch:3-7], removed in CLI 1.5.28 [CL CLI 1.5.28];
   - the status line [D CLI cli/statusline:3];
   - the `/context` panel [CL CLI 1.1.14].
 - Headless (CLI):
@@ -776,6 +773,9 @@ The plugin ships no hook: no `hooks.json` at the plugin root and no user-facing 
   - 2.0 push notifications when agents need input [CL 2.0 2.9.1];
   - the CLI's `--remote-control` [CL CLI 1.2.6].
 - Timers and notices: `schedule` one-shot timers pace status checks, and a subagent that sets a timer and ends its turn goes Idle (S3.5). Completion notices [CL CLI 1.2.5] and a `schedule` early-termination condition [CL CLI 1.1.12] are CLI changelog facts, unverified on 2.0 and the IDE (LC4 S1-j); no skill relies on them (register B14).
+- `agy login` and `agy logout` exist as top-level commands; `agy login --status` exits 0 when signed in and 1 otherwise, and sign-in falls back to a paste code over SSH or on headless Linux [CL CLI 1.5.28].
+- `/codesearch` (aliases `/cs`, `/search`) was removed [CL CLI 1.5.28]; no skill uses it.
+- `agy usage --json` returns each model group's 5-hour and weekly buckets with `remaining_fraction` and `reset_time` [MO CLI 1.5.26 2026-12-03].
 
 ## §12 Platform features and fork usage
 
@@ -1279,4 +1279,4 @@ Decision record changes of this release (id — old — new — part). The ids a
 - 2026-11-13 — §0, §1, §2.3, §3.10, §7, §15, §16 — 2026-11-13 capture: browser subagent self-start on 2.0 2.30+, worktrees carry uncommitted work, hook fields, current models — maintainer instruction
 - 2026-11-20 — §2.3, §3.10 — 2026-11-20 capture: Neon, `share` wording, Dynamic Workflows; model test results and `final-reviewer` on `inherit` recorded — maintainer instruction
 - 2026-11-26 — §1, §3.10, §4, §7.3, §9 — 2026-11-26 capture: model retirements, Orchestrator roles, `~/.agents/skills`, `ephemeralMessage` deprecated, Auto mode outside-workspace access; model test run 10, workflow probes 2-5 and the `update_steps` probe (§2.2) recorded — maintainer instruction
-- 2026-12-14 — §1, §9 — 2026-12-14 capture: 2.0 2.36-2.40, CLI 1.5.19-1.5.30, IDE 2.9-2.10 facts recorded for the v7.1.0 sync — maintainer instruction
+- 2026-12-14 — §1, §3.3, §4, §6, §7.4, §9, §11 — 2026-12-14 capture: 2.0 2.36-2.40, CLI 1.5.19-1.5.30, IDE 2.9-2.10 facts recorded for the v7.1.0 sync — maintainer instruction

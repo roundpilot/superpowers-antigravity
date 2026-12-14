@@ -78,7 +78,7 @@ invoke_subagent(Subagents: [
 
 | Agent role | Workspace mode | When |
 |-----------|---------------|------|
-| Editing files another agent also edits | `Workspace: "branch"` | Each agent gets an isolated worktree; integrate its commits before you kill it |
+| Editing files another agent also edits | `Workspace: "branch"` | Each agent gets an isolated worktree; integrate its commits before you kill it. Put your `START_HEAD` and superpowers:using-git-worktrees' base-commit check in each prompt, so the agent starts from your local commits |
 | Editing different files, no commits | `Workspace: "inherit"` | Same checkout as yours — tell each agent not to commit; you commit after all return |
 | Read-only investigation | `Workspace: "inherit"` | Same checkout as yours |
 
