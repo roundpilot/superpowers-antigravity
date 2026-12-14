@@ -1,5 +1,54 @@
 # Superpowers Release Notes
 
+## v7.1.0 (2026-12-14)
+
+### Upstream v7.0.2 to v7.1.0 Sync
+
+* Brainstorming asks fewer obvious questions and plays back what it understood.
+* A design can be approved in the first reply when brainstorming starts itself.
+* A fix that fits in one message skips the design doc and plan.
+* A standalone one-file tool is built right away, with defaults stated.
+* Spec commits name the exact file, leaving other staged changes alone.
+* Both executors start a new branch when a plan runs on main.
+* Implementers read the plan's goal and global constraints with every task.
+* The last task's brief stops at the next plan-level heading.
+* Both executors run the plan's closing checks before the final review.
+* Reviewers read full commit messages, not just subject lines.
+* The ledger records the test command's exit status.
+* Deferred findings go into the pull request description.
+* Finishing lists uncommitted files and asks before removing a worktree.
+* Cleanup checks for unfinished plan workspaces before removing a worktree.
+* A subagent worktree is checked to include your local commits.
+* Plans that span repositories use the same branch name in each.
+* Setup runs `poetry install` only in Poetry projects.
+* Writing-plans leaves the executor choice open and names files by path only.
+* The sample commit message drops the `feat:` prefix.
+* Diagnosing guards against prompt injection and can comment on a matching issue.
+* Writing-skills states the `name` and description limits.
+
+### Fixes
+
+* The retired `hooks/purity-check.sh` stub is gone, as announced in v7.0.2.
+* To stay within 24 KB, executing-plans moved pre-flight and branch-guard text to references.
+
+### Platform Notes
+
+* The 2.0 app loads skills from `~/.agents/skills` since 2.36.
+* The 2.0 app fixed plugins on another Windows drive in 2.36.
+* Built-in skills no longer count against the customization budget (CLI 1.5.30).
+* App 2.39 merged the Default and Request Review permission presets.
+* The IDE groups subagent launches in 2.10; this plugin's IDE dispatch is untested.
+* The platform reference records docs to 2.0 2.40.0 and CLI 1.5.30.
+
+### Not Ported from Upstream v7.0.2 to v7.1.0
+
+* Visual-companion server, launcher and page fixes: the fork has no companion server.
+* Saved brainstorm session checks: the fork saves no brainstorm sessions.
+* Helper-script fixes (task brief, workspace, review package): the fork has no scripts.
+* Other harnesses' reference files, packaging and tests: Antigravity only.
+* The worktree ignore-check and zsh `path` fixes: the fork has no matching step.
+* The test log filename in the ledger: the fork keeps no test log.
+
 ## v7.0.2.1 (2026-11-27)
 
 A fork hotfix on upstream v7.0.2. The manifest version stays 7.0.2.

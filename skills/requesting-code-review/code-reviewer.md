@@ -23,7 +23,8 @@ Review code changes for: {DESCRIPTION}
 **Base:** {BASE_SHA}
 **Head:** {HEAD_SHA}
 
-Run these commands to see the diff:
+Run these commands to see the commits (full messages) and the diff:
+git log {BASE_SHA}..{HEAD_SHA}
 git diff --stat {BASE_SHA}..{HEAD_SHA}
 git diff {BASE_SHA}..{HEAD_SHA}
 ```

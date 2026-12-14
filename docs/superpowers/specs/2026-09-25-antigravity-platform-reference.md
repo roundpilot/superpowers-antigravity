@@ -176,7 +176,7 @@ A cell cites its source in short form: the page and lines of the 2026-09-29 capt
 ## §1 Products, roots and identifiers
 
 - Target products: the Antigravity 2.0 app (Desktop and Web [D 2.0/CLI slash-commands:227]), the IDE and the CLI (`agy`).
-- Covered releases: 2.0 to 2.18.1 (2026-09-28), CLI to 1.2.11 (2026-09-25), IDE to 2.5.5; the 2026-11-04 docs capture reaches 2.0 2.29.0, CLI 1.4.12 and IDE 2.6.0, the 2026-11-13 capture 2.0 2.31.2, CLI 1.5.7 and IDE 2.7.0, and the 2026-11-20 capture 2.0 2.33.0, CLI 1.5.12 and IDE 2.8.0, and the 2026-11-26 capture 2.0 2.35.2 and CLI 1.5.18; all are used only where cited.
+- Covered releases: 2.0 to 2.18.1 (2026-09-28), CLI to 1.2.11 (2026-09-25), IDE to 2.5.5; the 2026-11-04 docs capture reaches 2.0 2.29.0, CLI 1.4.12 and IDE 2.6.0, the 2026-11-13 capture 2.0 2.31.2, CLI 1.5.7 and IDE 2.7.0, and the 2026-11-20 capture 2.0 2.33.0, CLI 1.5.12 and IDE 2.8.0, and the 2026-11-26 capture 2.0 2.35.2 and CLI 1.5.18, and the 2026-12-14 capture 2.0 2.40.0, CLI 1.5.30 and IDE 2.10.0; all are used only where cited.
 - Out of target:
   - the SDK, a library, whose facts are never mechanisms;
   - IDE extensions (VS Code, Visual Studio, JetBrains, Zed and Xcode). They are recorded only where a tab reads "IDE & Extensions" [D shared rules:141].
@@ -673,7 +673,16 @@ The plugin ships no hook: no `hooks.json` at the plugin root and no user-facing 
   - outside-workspace access is read-only [CL CLI 1.1.14].
 - The project option was renamed "Inherit Global" [CL 2.0 2.14.0] (X11).
 - CLI Auto mode reads files outside the workspace without asking [CL CLI 1.5.14], and creates or edits files there without asking when the file is inside a version-controlled repository or the change only adds content [CL CLI 1.5.16].
-- Plugins failed to load on Windows when the workspace and the Antigravity configuration directory were on different drives; fixed [CL CLI 1.5.18].
+- Plugins failed to load on Windows when the workspace and the Antigravity configuration directory were on different drives; fixed [CL CLI 1.5.18], and in the 2.0 app [CL 2.0 2.36.0].
+- The Default and Request Review presets are now one default Request Review preset, beside Auto and Turbo [CL 2.0 2.39.0].
+- The 2.0 app also discovers custom skills in `~/.agents/skills`; a skill in `~/.gemini` wins when two share a name [CL 2.0 2.36.0].
+- Built-in skills no longer count against the 20,000-token customization budget, so they no longer crowd out user and plugin skills [CL CLI 1.5.30].
+- Hooks: the 2.0 app supports Agent Plugins 1.1.0, including portable `hooks.json` hooks [CL 2.0 2.39.0]; a failing user or project pre-tool hook now logs the error and lets the tool run [CL 2.0 2.39.0]; a `PreToolUse` hook that exits 0 with JSON lacking `decision` now defaults to allow instead of deny [CL CLI 1.5.30].
+- `agy login` and `agy logout` exist as top-level commands; `agy login --status` exits 0 when signed in and 1 otherwise, and sign-in falls back to a paste code over SSH or on headless Linux [CL CLI 1.5.28].
+- `/codesearch` (aliases `/cs`, `/search`) was removed [CL CLI 1.5.28]; no skill uses it.
+- `agy plugin validate` warns when plugin components sit under dot-prefixed or `__pycache__` paths, which Marketplace bundles drop [CL CLI 1.5.28].
+- `agy usage --json` returns each model group's 5-hour and weekly buckets with `remaining_fraction` and `reset_time` [MO CLI 1.5.26 2026-12-03].
+- The IDE groups consecutive subagent launches into one row [CL IDE 2.10.0]. Whether the IDE now runs this plugin's bundled agents, which would let subagent-driven-development run there, is untested [U].
 
 ## §10 Transcripts and session data
 
@@ -1270,3 +1279,4 @@ Decision record changes of this release (id — old — new — part). The ids a
 - 2026-11-13 — §0, §1, §2.3, §3.10, §7, §15, §16 — 2026-11-13 capture: browser subagent self-start on 2.0 2.30+, worktrees carry uncommitted work, hook fields, current models — maintainer instruction
 - 2026-11-20 — §2.3, §3.10 — 2026-11-20 capture: Neon, `share` wording, Dynamic Workflows; model test results and `final-reviewer` on `inherit` recorded — maintainer instruction
 - 2026-11-26 — §1, §3.10, §4, §7.3, §9 — 2026-11-26 capture: model retirements, Orchestrator roles, `~/.agents/skills`, `ephemeralMessage` deprecated, Auto mode outside-workspace access; model test run 10, workflow probes 2-5 and the `update_steps` probe (§2.2) recorded — maintainer instruction
+- 2026-12-14 — §1, §9 — 2026-12-14 capture: 2.0 2.36-2.40, CLI 1.5.19-1.5.30, IDE 2.9-2.10 facts recorded for the v7.1.0 sync — maintainer instruction

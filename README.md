@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://github.com/roundpilot/superpowers-antigravity#-installation"><img src="https://img.shields.io/badge/Install-Guide-blue?style=for-the-badge" alt="Install"></a>
-  <a href="https://github.com/roundpilot/superpowers-antigravity/blob/main/RELEASE-NOTES.md"><img src="https://img.shields.io/badge/Version-7.0.2-green?style=for-the-badge" alt="Version 7.0.2"></a>
+  <a href="https://github.com/roundpilot/superpowers-antigravity/blob/main/RELEASE-NOTES.md"><img src="https://img.shields.io/badge/Version-7.1.0-green?style=for-the-badge" alt="Version 7.1.0"></a>
   <a href="https://github.com/obra/superpowers"><img src="https://img.shields.io/badge/Fork%20of-obra%2Fsuperpowers-purple?style=for-the-badge" alt="Fork of obra/superpowers"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="MIT License"></a>
 </p>
@@ -59,11 +59,11 @@ The abstraction layer costs tokens on every interaction, and those costs compoun
 
 2. **Agent reasoning overhead.** When a skill says "use the Bash tool," the agent must look up the mapping, reason about which native tool to call, and potentially make mistakes. When skills say `run_command` directly, there's zero translation cost.
 
-3. **Platform-conditional branching in skills.** The upstream `using-superpowers` skill points each harness to its own reference file: Claude Code, Codex, Pi, Antigravity, Hermes Agent and Muse (as of v7.0.2). Only one applies.
+3. **Platform-conditional branching in skills.** The upstream `using-superpowers` skill points each harness to its own reference file: Claude Code, Codex, Pi, Antigravity, Hermes Agent and Muse (as of v7.1.0). Only one applies.
 
-4. **85 fewer files than upstream (as of v7.0.2 on both sides).** When agents explore the repo, fewer files means less noise in `list_dir` output and faster orientation.
+4. **77 fewer files than upstream (as of v7.1.0 on both sides).** When agents explore the repo, fewer files means less noise in `list_dir` output and faster orientation.
 
-5. **Leaner skills without platform detection.** No harness-detection or fallback branches inside skills — `using-git-worktrees` is 103 lines to upstream's 167 (as of v7.0.2). Shorter skills = less context consumed.
+5. **Leaner skills without platform detection.** No harness-detection or fallback branches inside skills — `using-git-worktrees` is 113 lines to upstream's 190 (as of v7.1.0). Shorter skills = less context consumed.
 
 </details>
 
@@ -117,13 +117,13 @@ Beyond the platform port, this fork adds capabilities that don't exist upstream:
                                                                 └──────────────────────────┘
 ```
 
-1. **brainstorming** — Draws out what you want, and why, plays it back, has you pick an approach through `ask_question`, then sizes the work as a short or full design doc with a builder check and `generate_image`/Mermaid visuals
+1. **brainstorming** — Draws out what you want, and why, plays it back, has you pick an approach through `ask_question`, then sizes the work as a short or full design doc with a builder check and `generate_image`/Mermaid visuals. It asks fewer obvious questions, and a fix small enough to show in one message skips the design doc and plan: you approve the edits directly
 2. **using-git-worktrees** — Isolates the session on a feature branch; concurrent writing subagents get native `Workspace: "branch"`
 3. **writing-plans** — Breaks work into bite-sized tasks with exact file paths and verification steps
-4. **subagent-driven-development** or **executing-plans** — Activates with plan. Either dispatches a fresh subagent per task with a two-stage review after each (most thorough), or implements every task inline in the current session with one fresh review of the whole branch at the end (cheapest).
+4. **subagent-driven-development** or **executing-plans** — Activates with plan. Either dispatches a fresh subagent per task with a two-stage review after each (most thorough), or implements every task inline in the current session with one fresh review of the whole branch at the end (cheapest). Both start a new branch if you run the plan on `main`, unless you say to commit there.
 5. **test-driven-development** — RED-GREEN-REFACTOR: write failing test → minimal code → pass → commit
 6. **requesting-code-review** — Reviews against plan, reports issues by severity
-7. **finishing-a-development-branch** — Verifies tests, presents merge/PR/keep options
+7. **finishing-a-development-branch** — Verifies tests, presents merge/PR/keep options, and asks before removing a worktree that holds uncommitted files or an unfinished plan workspace
 
 **Where each executor runs.** subagent-driven-development needs `invoke_subagent` and the plugin's bundled agents — documented for 2.0 and the CLI, not available in the IDE (it has no `invoke_subagent`). executing-plans runs on all three; its final review uses a subagent where one is available.
 
@@ -270,9 +270,9 @@ Inside an `agy` session, `/plugin install <local-path>` does the same as `agy pl
 
 > CLI 1.2.17 kept its own copy of installed plugins, but current docs say `agy plugin install` writes to `~/.gemini/config/plugins/superpowers`, the folder the app and IDE clone uses. If `agy plugin list` already shows superpowers after you cloned for the app, skip the CLI install: never run both a clone and `agy plugin install` against that folder.
 
-**If the plugin does not load on Windows** and your project is on a different drive from your user profile, update the CLI (`agy update`): 1.5.18 fixes it.
+**If the plugin does not load on Windows** and your project is on a different drive from your user profile, update the CLI (`agy update`) or the 2.0 app: CLI 1.5.18 and app 2.36 fix it.
 
-**If you also installed superpowers for another tool,** check `~/.agents/skills`. Since CLI 1.5.16 the CLI loads skills from that folder too, so remove any superpowers copy there and keep this plugin as the only one.
+**If you also installed superpowers for another tool,** check `~/.agents/skills`. Since CLI 1.5.16 and app 2.36, Antigravity loads skills from that folder too, so remove any superpowers copy there and keep this plugin as the only one.
 
 ### ✅ Verify Installation
 

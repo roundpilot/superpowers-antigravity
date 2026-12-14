@@ -136,8 +136,6 @@ How the hook decides: it denies a file-tool write that puts banned vocabulary in
 
 **No hook for users.** No hook ships to plugin users, agent `hooks:` entries included. The skill disciplines (the Iron Law, ledger evidence lines, test-first) stay prose. A future user-facing enforcement hook needs all four of these: it is documented on all three products; Live check 6(b) shows that a hook that cannot run neither denies nor blocks; its interpreter is guaranteed on users' machines; and it does not fight subagent-driven development's four stops, `ask_question` or a BLOCKED report.
 
-**Release checklist.** Delete the `hooks/purity-check.sh` stub, and its entry in `tests/antigravity/test-plugin-layout.sh`, in the release after v7.0.2.
-
 ## General
 
 - Read `.github/PULL_REQUEST_TEMPLATE.md` before submitting

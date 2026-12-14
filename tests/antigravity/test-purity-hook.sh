@@ -25,7 +25,7 @@ fi
 native() { (cd "$1" && node -p 'process.cwd()'); }        # native paths, never MSYS
 R="$(native "$REPO_ROOT")"; S="$R/skills/example-skill"
 HOOK="$R/hooks/purity-check.mjs"; JT="$R/tests/antigravity/lib/json-tool.mjs"
-PATTERNS="$R/tests/antigravity/purity-patterns.txt"; STUB="$R/hooks/purity-check.sh"
+PATTERNS="$R/tests/antigravity/purity-patterns.txt"
 
 # WSL guard: a WSL shell running a Windows checkout would feed win32 fixtures to a
 # linux node, so none of the win32 path rows could run.
@@ -253,15 +253,8 @@ else
 fi
 
 echo ""
-echo "=== Rows 34-35: the stub and the printed global entry ==="
+echo "=== Row 35: the printed global entry ==="
 echo ""
-
-STUB_OUT="$(printf '{"x":1}' | bash "$STUB")"; STUB_CODE=$?
-if [ "$STUB_CODE" -eq 0 ] && [ "$STUB_OUT" = '{"decision":"allow"}' ]; then
-    pass "row 34: the retired bash stub prints exactly {\"decision\":\"allow\"}"
-else
-    fail "row 34: the retired bash stub (exit=$STUB_CODE out=$STUB_OUT)"
-fi
 
 ENTRY="$(node "$HOOK" --print-global-entry)"; ENTRY_CODE=$?
 ENTRY_JS='

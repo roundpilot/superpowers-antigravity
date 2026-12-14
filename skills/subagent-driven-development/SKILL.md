@@ -114,6 +114,9 @@ superpowers:using-git-worktrees to create one or verify the existing one.
 Never start implementation on a main/master branch without your human
 partner's explicit consent.
 
+Before you dispatch Task 1, read
+[references/branch-guard.md](references/branch-guard.md) and follow it.
+
 Approvals can pause an unattended run. If your commands run in a terminal sandbox, a commit may need to run outside it — the sandbox can keep `.git` read-only — and that waits for your human partner's approval unless an allow rule covers it; where their settings review commands or edits, more waits. Before Task 1, tell your human partner in one line what may wait for approval: the git commands you and your reviewers run on every task (`git rev-parse`, `git rev-list`, `git merge-base`, `git diff`, `git log`, `git status`), the plan's test commands, `git add` and `git commit`, and — where edits pause for review — every file edit. Never change their permission settings yourself. This is a notice, not a stop: start Task 1.
 
 Conversation memory does not survive compaction. In real sessions,
@@ -139,7 +142,8 @@ a ledger file, not only in the task.md artifact. If your tools include a step ch
   when your context no longer remembers creating them. After compaction,
   trust the ledger and `git log` over your own recollection.
 - `git clean -fdx` will destroy the workspace (it's git-ignored scratch); if
-  that happens, recover from `git log`.
+  that happens, recover the completed tasks from `git log`. Rulings and
+  deferred minors are not in git: they are lost.
 - Each implementer dispatch gets a ledger line, in the same step as your other bookkeeping: `Task <N>: dispatched implementer <conversation ID> (base <base7>[, round <R>])` — the bracketed part only for a rounds 4-5 dispatch. When you kill an implementer yourself (rounds 4-5), ledger `Task <N>: killed implementer <conversation ID> (round <R> takeover)` in the same step as the new dispatch line. If a dispatch result shows no conversation ID, write `(id unavailable)` in its place; that task resumes by a fresh dispatch. A task whose last line is `dispatched` is in flight: list your subagents (`manage_subagents`, `Action: "list"`) and find that conversation. Running — wait for its report. Idle — its report was lost with your context, so ask it to repeat the report (`send_message`). Errored — dispatch a fresh implementer with the task text, telling it that commits after BASE are its predecessor's and that its first action is `git status`. Killed, with no kill line of yours for it — your human partner stopped it: that is their instruction, not a failure. Ledger `Task <N>: partner instruction: stopped implementer` and handle it like the four stops; never re-dispatch it on your own.
 
 The roles ship as bundled agents — `implementer`, `implementer-flash`, `implementer-pro`, `spec-reviewer`, `code-reviewer`, `re-reviewer` and `final-reviewer` (defined in the plugin's `agents/` directory). No registration step: dispatch them by TypeName. Bundled agents are documented on Antigravity 2.0 and the CLI and observed working on 2.0; the IDE has no `invoke_subagent`, so there this skill takes the no-subagent-tool path below. If a dispatch is rejected with an unknown TypeName, dispatch it once more as `superpowers:<name>`. If that is rejected too, the plugin's agents are not being discovered — verify the plugin installation, then read the plugin's `agents/<name>.md` (`../../agents/<name>.md` from this skill's folder), dispatch the built-in `self` subagent with that file's body, below its closing `---`, pasted ahead of the prompt, and ledger `Setup: self subagent for <name> (bundled agent unavailable)`. If you have no subagent tool, or you cannot read the plugin's agent file, this skill cannot run here, and the method was your human partner's choice. Ask once with `ask_question` — at Setup if you have no subagent tool, or at the first dispatch that exhausts these steps, before any work on that task — whether to run the plan inline with superpowers:executing-plans (same workspace and ledger, one final review) or to stop so they can fix the installation. Ledger the answer as `Setup: <answer>`; for inline, load superpowers:executing-plans and continue from this ledger. A running plan never switches executors on its own.
@@ -160,7 +164,7 @@ a Spec, read that too: the spec is the authority the plan argues from, and
 conflicts inside the plan resolve against it. A plan with no reachable spec
 gets a ledger note saying so — rulings made without one are provisional.
 
-Ledger a `Plan map:` of the task-heading lines — each task's first and last line, taken from your read or from `git grep -n --no-index -E "^#+[[:space:]]+Task[[:space:]]+[0-9]+" -- <plan>` — and remap it if the plan changes. Implementers and spec reviewers get their task as that line range of the plan's absolute path, not as pasted text; interfaces from earlier tasks, rulings and parked-finding pointers are still pasted. Paste the task's full text instead when the plan lives outside the repository or `git check-ignore <plan>` prints its path.
+Ledger a `Plan map:` of the task-heading lines — each task's first and last line, taken from your read or from `git grep -n --no-index -E "^#+[[:space:]]+Task[[:space:]]+[0-9]+" -- <plan>` — plus `header L1-<last>`, the lines above the first Task heading, and remap it if the plan changes. The last task ends before the next heading at its depth or shallower; the plan's closing sections are in no task's range. Implementers and spec reviewers get their task as that line range of the plan's absolute path, not as pasted text, implementers the header range too (its Global Constraints bind every task); interfaces from earlier tasks, rulings and parked-finding pointers are still pasted. Paste the header and the task's full text instead when the plan lives outside the repository or `git check-ignore <plan>` prints its path.
 
 ### Pre-Flight Plan Review
 
@@ -252,10 +256,12 @@ Read `references/finish.md` with `view_file` now.
 
 ## Prompt Templates
 
-- `implementer-prompt.md` (located in the `subagent-driven-development` skill directory) — dynamic dispatch template — the static role lives in `agents/implementer.md`
-- `spec-reviewer-prompt.md` (located in the `subagent-driven-development` skill directory) — dynamic dispatch template — the static role lives in `agents/spec-reviewer.md`
-- `code-quality-reviewer-prompt.md` (located in the `subagent-driven-development` skill directory) — dynamic dispatch template — the static role lives in `agents/code-reviewer.md`
-- `re-review-prompt.md` (located in the `subagent-driven-development` skill directory) — dynamic dispatch template — the static role lives in `agents/re-reviewer.md`
+In the `subagent-driven-development` skill directory:
+
+- `implementer-prompt.md` — dynamic dispatch template — the static role lives in `agents/implementer.md`
+- `spec-reviewer-prompt.md` — dynamic dispatch template — the static role lives in `agents/spec-reviewer.md`
+- `code-quality-reviewer-prompt.md` — dynamic dispatch template — the static role lives in `agents/code-reviewer.md`
+- `re-review-prompt.md` — dynamic dispatch template — the static role lives in `agents/re-reviewer.md`
 - `code-reviewer.md` (located in the `requesting-code-review` skill directory) — dynamic dispatch template, also the final review's template (dispatched to the bundled `final-reviewer`) — the static roles live in `agents/code-reviewer.md` and `agents/final-reviewer.md`
 
 ## Example Workflow

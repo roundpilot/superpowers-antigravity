@@ -21,6 +21,10 @@ the final reviewer is the second pair of eyes.
 prove each step with a test you watched fail and then pass, and leave a
 record that survives your own forgetting.
 
+**Never on main:** if you are on `main` or `master`, your first action is
+to create a branch for this plan (see Setup). No commit of this plan lands
+on main unless your human partner explicitly asked for main.
+
 **Narration:** between tool calls, narrate at most one short line — the
 ledger and the tool results carry the record.
 
@@ -109,6 +113,9 @@ superpowers:using-git-worktrees to create one or verify the existing one.
 Never start implementation on a main/master branch without your human
 partner's explicit consent.
 
+Before your first edit, read
+[references/branch-guard.md](references/branch-guard.md) and follow it.
+
 Approvals can pause an unattended run. If your commands run in a terminal sandbox, a commit may need to run outside it — the sandbox can keep `.git` read-only — and that waits for your human partner's approval unless an allow rule covers it; where their settings review commands or edits, more waits. Before Task 1, tell your human partner in one line what may wait for approval: the git commands you and your reviewers run on every task (`git rev-parse`, `git rev-list`, `git merge-base`, `git diff`, `git log`, `git status`), the plan's test commands, `git add` and `git commit`, and — where edits pause for review — every file edit. Never change their permission settings yourself. This is a notice, not a stop: start Task 1.
 
 Conversation memory does not survive compaction. An inline executor that
@@ -135,10 +142,11 @@ and the new one resumes from the same ledger.
 - Create the ledger with its identity as the first line:
   `# SDD ledger — plan: <plan file path>`.
 - `git clean -fdx` will destroy the workspace (it's git-ignored scratch);
-  if that happens, recover from `git log`.
+  if that happens, recover the completed tasks from `git log`. Rulings and
+  deferred minors are not in git: they are lost.
 - A task whose last line is a `dispatched` line or a fix round was mid-loop under superpowers:subagent-driven-development, and its implementer may still be running in this checkout. If you have a subagent tool, list your subagents (`manage_subagents`) and stop that implementer before you touch the task; if it is not in your list, ask your human partner once whether it has stopped. Its commits after the ledgered base are work done: read them (`git log`) and build on them — do not redo them.
 
-Read the plan once, note its context and Global Constraints, and create a task.md artifact (`write_to_file` with `IsArtifact: true` and the task type in `ArtifactMetadata`) with one line per task — it belongs with your other artifacts, never in the repository or under `scratch/`. Ledger the plan map — `Plan map: Task 1 L<first>-<last>; Task 2 L<first>-<last>; …` — from the lines where the plan's task headings start: from your read, or from `git grep -n --no-index -E "^#+[[:space:]]+Task[[:space:]]+[0-9]+" -- <plan>`, ignoring matches inside code fences. If the plan file changes during the run, map it again and ledger the new map.
+Read the plan once, note its context and Global Constraints, and create a task.md artifact (`write_to_file` with `IsArtifact: true` and the task type in `ArtifactMetadata`) with one line per task — it belongs with your other artifacts, never in the repository or under `scratch/`. Ledger the plan map — `Plan map: Task 1 L<first>-<last>; Task 2 L<first>-<last>; …; header L1-<last>` — from the lines where the plan's task headings start: from your read, or from `git grep -n --no-index -E "^#+[[:space:]]+Task[[:space:]]+[0-9]+" -- <plan>`, ignoring matches inside code fences. The header is the lines above the first Task heading. The last task ends before the next heading at its depth or shallower; the plan's closing sections are in no task's range. If the plan file changes during the run, map it again and ledger the new map.
 If the plan names a Spec, read that too: the spec is the
 authority the plan argues from, and conflicts inside the plan resolve
 against it. A plan with no reachable spec gets a ledger note saying so —
@@ -149,15 +157,7 @@ before Task 1. It governs every step of every task below; a plan whose
 steps already say "write the failing test first" does not exempt you
 from reading it.
 
-Before Task 1, scan the plan for conflicts between tasks. The plan's
-Interfaces blocks tell you where to look: for every task that consumes
-what an earlier task produces, one ledger row — the two tasks, what one
-produces against what the other consumes, and what you found. Tasks that
-share nothing get no row; a plan whose tasks share nothing gets the single
-line `Pre-flight: no shared interfaces`. Rule on each conflict a row
-surfaces with the spec as the binding authority, record the ruling beside
-its row, and start Task 1. Each task's own text is checked when you read
-its brief, not here.
+Read `references/preflight.md` with `view_file` now.
 
 ## The Task Loop
 
@@ -165,7 +165,7 @@ Everything you print, and every tool result, stays resident in your context for 
 
 ### 1. Take the task
 
-- In one step, read the task's brief — its section of the plan — with `view_file` (`StartLine` and `EndLine` from the plan map), and run `git rev-parse HEAD` for BASE (the commit the task's range is cut from). Read the brief for every task, including ones you remember from setup: what you remember is a summary, the brief has the exact values, signatures, and test cases.
+- In one step, read the task's brief — the plan header, whose Global Constraints bind every task, and the task's section of the plan — with `view_file` (`StartLine` and `EndLine` from the plan map), and run `git rev-parse HEAD` for BASE (the commit the task's range is cut from). Read the brief for every task, including ones you remember from setup: what you remember is a summary, the brief has the exact values, signatures, and test cases.
 - Mark the task in_progress in the task.md artifact.
 
 Every tool call is a turn that re-reads your whole context. Bookkeeping rides along with work — make a ledger or task.md edit in the same step as the work that follows it (Task N's completion line goes out with Task N+1's brief read), never in a step of its own.
@@ -201,7 +201,7 @@ in this session — not inferred from the diff looking right:
 
 - Every test the brief names exists and ran in this task, and you read
   the output.
-- The final test run for the task passed — step 4's run is that run, and its command and result go into the ledger line.
+- The final test run for the task passed — step 4's run is that run, and its command, exit status and summary line go into the ledger line.
 - Every `Expected:` line in the brief was compared against real output.
 - Every deviation from the brief has a `Ruling:` line in the ledger.
 
@@ -214,11 +214,18 @@ Run the test command the brief names for the whole task with `run_command` (`Cwd
 
 `Task <N>: complete (commits <base7>..<head7>, tests: <command> → <result>)`
 
-`<base7>` and `<head7>` are the first seven characters of BASE and of the HEAD you just read; `<result>` is the runner's final summary line. A test command that passes and prints nothing is recorded as tests: <command> → (no output); never leave it unrecorded.
+`<base7>` and `<head7>` are the first seven characters of BASE and of the HEAD you just read; `<result>` is `exit <status> — <summary line>`: the exit status, where your shell reports one, and the runner's pass/fail summary line, not a trailing timing line. A test command that passes and prints nothing is recorded as tests: <command> → exit 0 (no output); never leave it unrecorded.
 
 A failing run records nothing; the task is not complete. When it records, mark the task complete in the task.md artifact and take the next task.
 
 ## Final Review
+
+Before the final review, finish the plan's closing sections. The last
+task's brief ends at the first plan-level heading after it (the plan
+map), so nothing from there on is in any brief. Read those sections
+and run every check they name, comparing each `Expected:` line; fix any
+failure like a failing step before starting the review. Plan-authoring
+notes (self-review, execution handoff) are not steps.
 
 Compute MERGE_BASE — the commit the branch started from, `git merge-base <base-branch> HEAD` (e.g. `git merge-base main HEAD`) — and check the range before the review starts: `git rev-list --left-right --count MERGE_BASE...HEAD` must print `0` and then a number above `0`. If it prints anything else, do not start the review: find where the commits went first.
 

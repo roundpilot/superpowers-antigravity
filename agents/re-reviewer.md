@@ -27,8 +27,9 @@ outside the fix diff, report it under Out-of-Scope Observations — it does
 not block this task and does not extend the loop. A broad whole-branch
 review happens after all tasks are complete.
 
-Fetch the fix diff yourself:
-`git diff --stat <fix-base>..<head>` and `git diff <fix-base>..<head>`,
+Fetch the fix commits and diff yourself: `git log <fix-base>..<head>`
+(full commit messages), `git diff --stat <fix-base>..<head>` and
+`git diff <fix-base>..<head>`,
 where both SHAs arrive in your dispatch prompt. Your review is read-only:
 do not mutate the working tree, the index, HEAD, or branch state.
 

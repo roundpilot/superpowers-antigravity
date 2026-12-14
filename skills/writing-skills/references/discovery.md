@@ -7,9 +7,8 @@ describe and size a skill so agents find it and read it.
 
 **Frontmatter (YAML):**
 - `description` is required; `name` is optional and defaults to the folder name if omitted. These are the only native fields.
-- House budget: keep frontmatter under 1024 characters — long descriptions dilute triggering.
-- `name`: lowercase, hyphens for spaces (letters, numbers, and hyphens only — no parentheses, special chars, or uppercase)
-- `description`: Third-person, describes ONLY when to use (NOT what it does)
+- `name`: Max 64 characters; lowercase letters, digits, and hyphens only, matching the directory name, with no leading, trailing, or doubled hyphens (no uppercase, parentheses, or special chars)
+- `description`: Max 1,024 characters; third-person, describes ONLY when to use (NOT what it does)
   - Start with "Use when..." to focus on triggering conditions
   - Include specific symptoms, situations, and contexts
   - **NEVER summarize the skill's process or workflow** (see Skill Discovery Optimization below for why)
@@ -125,12 +124,13 @@ Use words an agent would search for:
 
 ### 4. Token Efficiency (Critical)
 
-**Problem:** getting-started and frequently-referenced skills load into EVERY conversation. Every token counts.
+**Problem:** Skills injected at session start load into every conversation, and every token in an on-demand `SKILL.md` competes with conversation history once loaded.
 
-**Target word counts:**
-- getting-started workflows: <150 words each
-- Frequently-loaded skills: <200 words total
-- Other skills: <500 words (still be concise)
+**Size limits:**
+- **Every-session / bootstrap skills:** Aim for `<500 words` (`wc -w path/to/skill/SKILL.md`) — they load into every conversation, so every line pays rent on every session.
+- **On-demand `SKILL.md` files:** Keep under 24,000 bytes (`wc -c path/to/skill/SKILL.md`), the size `agy plugin validate` warns at. In the Superpowers repository, `tests/skill-size/test-skill-size.sh` enforces this ceiling for every skill.
+- Move heavy reference material or conditional workflows into `references/` so the agent reads them fresh from disk only at the step that needs them.
+- Write only what the agent would not know or do without being told.
 
 **Techniques:**
 
@@ -173,9 +173,11 @@ You: Searching...
 
 **Verification:**
 ```bash
-wc -w skills/path/SKILL.md
-# getting-started workflows: aim for <150 each
-# Other frequently-loaded: aim for <200 total
+# Every-session / bootstrap skills: aim for <500 words
+wc -w path/to/bootstrap-skill/SKILL.md
+
+# Every SKILL.md must stay under 24,000 bytes
+wc -c path/to/skill/SKILL.md
 ```
 
 **Name by what you DO or core insight:**

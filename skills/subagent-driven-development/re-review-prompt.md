@@ -22,7 +22,8 @@ pasted from its reply>
 **Fix base:** <the head SHA the previous review saw>
 **Head:** <current HEAD SHA>
 
-Fetch the diff yourself: `git diff --stat <fix-base>..<head>` and
+Fetch the commits and diff yourself: `git log <fix-base>..<head>` (full
+commit messages), `git diff --stat <fix-base>..<head>` and
 `git diff <fix-base>..<head>`.
 
 ## Global constraints that bind this task

@@ -22,7 +22,7 @@ The requirements are `{PLAN_PATH}` lines {START}-{END}. Read exactly that range 
 **Base:** {BASE_SHA}
 **Head:** {HEAD_SHA}
 
-Fetch the diff yourself: `git diff --stat {BASE_SHA}..{HEAD_SHA}` and `git diff {BASE_SHA}..{HEAD_SHA}`.
+Fetch the commits and diff yourself: `git log {BASE_SHA}..{HEAD_SHA}` (full commit messages), `git diff --stat {BASE_SHA}..{HEAD_SHA}` and `git diff {BASE_SHA}..{HEAD_SHA}`.
 ```
 
 **Placeholders:**
