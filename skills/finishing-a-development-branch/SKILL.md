@@ -67,15 +67,15 @@ If it prints anything, the worktree cannot be cleaned up until your human
 partner decides what happens to those files (see Step 6). Tests and the
 chosen integration can still go ahead.
 
-Superpowers' own plan workspaces and saved diagnosis cases ignore themselves, so `git status` omits
+Superpowers' own plan workspaces, brainstorm mockups and saved diagnosis cases ignore themselves, so `git status` omits
 them and Step 6's `git worktree remove` deletes them without refusing.
 From the top of the worktree, check for surviving files there too:
 
 ```
-git status --porcelain --ignored -uall -- .superpowers
+git status --porcelain --ignored -uall -- .superpowers ":(exclude).superpowers/.gitignore"
 ```
 
-Each printed file (from an unfinished or sibling plan workspace, or a saved diagnosis case) counts
+Each printed file (from an unfinished or sibling plan workspace, a brainstorm mockup, or a saved diagnosis case) counts
 alongside the `git status` listing above and stops cleanup until your
 human partner decides (see Step 6).
 
@@ -227,7 +227,7 @@ Superpowers created this worktree — we own cleanup:
 
 Run the block below only when both Step 2 checks, re-run against
 `<WORKTREE_PATH>` (`git -C "<WORKTREE_PATH>" status --porcelain -uall` and
-`git -C "<WORKTREE_PATH>" status --porcelain --ignored -uall -- .superpowers`),
+`git -C "<WORKTREE_PATH>" status --porcelain --ignored -uall -- .superpowers ":(exclude).superpowers/.gitignore"`),
 print nothing (`git worktree remove` deletes `.superpowers/` without
 refusing):
 

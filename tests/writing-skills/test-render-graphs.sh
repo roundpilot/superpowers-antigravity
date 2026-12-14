@@ -15,6 +15,7 @@ NODE_BIN="$(node -p 'process.execPath')"
 
 PASSES=0
 FAILURES=0
+SKIPPED=0
 TEST_ROOT="$(mktemp -d)"
 
 cleanup() {
@@ -115,8 +116,15 @@ else
 fi
 else
   echo "  [SKIP] real-render assertions: Graphviz (dot) not on PATH — 5 not run"
+  SKIPPED=1
 fi
 
+# Fork divergence: native Windows node cannot run the extensionless stub scripts; it falls through to the real
+# Graphviz on PATH, so on Windows these checks run against real dot, and are skipped when dot is absent.
+if [[ "$("$NODE_BIN" -p process.platform)" == "win32" ]] && ! command -v dot >/dev/null 2>&1; then
+  echo "  [SKIP] CRLF, broken and mixed DOT checks: Windows without Graphviz (dot) — run on Linux or macOS, or install Graphviz"
+  SKIPPED=1
+else
 # Stub dot binaries for deterministic CRLF and render-failure checks (work even without system dot)
 mkdir -p "$TEST_ROOT/fake-dot" "$TEST_ROOT/fail-dot" "$TEST_ROOT/selective-dot"
 cat >"$TEST_ROOT/fake-dot/dot" <<'EOF'
@@ -289,9 +297,14 @@ else
   fail "mixed DOT does not write SVG for bad_graph"
 fi
 
+fi
+
 echo
 echo "Results: $PASSES passed, $FAILURES failed"
 
 if [[ "$FAILURES" -gt 0 ]]; then
   exit 1
+fi
+if [[ "$SKIPPED" -gt 0 ]]; then
+  exit 77
 fi

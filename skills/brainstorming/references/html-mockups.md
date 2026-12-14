@@ -7,9 +7,10 @@ built. No server, no setup, nothing to install.
 
 ## Write one file
 
-- Path: `<project root>/.superpowers/brainstorm/<YYYY-MM-DD>-<topic>/<name>.html`
-  (`.superpowers/` is git-ignored, so mockups never land in a commit).
-  Create it with `write_to_file`.
+- Path: `<project root>/.superpowers/brainstorm/<YYYY-MM-DD>-<topic>/<name>.html`.
+  First, if `<project root>/.superpowers/.gitignore` is missing, create it
+  with `write_to_file` containing the single line `*`, so mockups never
+  land in a commit. Then create the mockup with `write_to_file`.
 - One self-contained file: inline `<style>`, no external CSS, scripts,
   fonts or images, and no network requests. It must open straight from
   disk on any machine.

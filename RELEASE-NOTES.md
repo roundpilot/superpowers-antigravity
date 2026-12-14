@@ -42,7 +42,7 @@
 
 * The retired `hooks/purity-check.sh` stub is gone, as announced in v7.0.2.
 * If a `hooks.json` still points at that stub, delete it.
-* Finishing also protects saved diagnosis cases before removing a worktree.
+* Finishing also protects brainstorm mockups and saved diagnosis cases before removing a worktree.
 * Parallel `branch` agents get the base-commit check for your local commits.
 * Finishing's stop message fits discards too and never commits to a deleted branch.
 * A file blocking a plan workspace path now stops setup with a message.
@@ -60,7 +60,6 @@
 ### Not Ported from Upstream v7.0.2 to v7.1.0
 
 * Visual-companion server, launcher and page fixes: the fork uses HTML mockup files instead.
-* Saved brainstorm session checks: the fork saves no brainstorm sessions.
 * Helper-script fixes (task brief, workspace, review package): the fork has no scripts.
 * Other harnesses' reference files, packaging and tests: Antigravity only.
 * The worktree ignore-check and zsh `path` fixes: the fork has no matching step.
