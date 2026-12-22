@@ -2,7 +2,7 @@
 
 This role ships as the bundled `spec-reviewer` agent (`agents/spec-reviewer.md`) — no
 registration needed. Fill the template below and dispatch:
-`invoke_subagent(Subagents: [{TypeName: "spec-reviewer", Role: "<role for this task>", Prompt: <filled template>, Workspace: "inherit"}])`
+`invoke_subagent(Subagents: [{TypeName: "spec-reviewer", Role: "<role for this task>", Prompt: <filled template>, Workspace: "inherit", Model: "<REQUIRED: per SKILL.md Model Selection>"}])`
 
 ## Dynamic Prompt Template
 

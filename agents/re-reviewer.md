@@ -3,7 +3,6 @@ name: re-reviewer
 description: Verifies a fix round - verdicts each prior finding ADDRESSED or NOT ADDRESSED and inspects only the fix diff for new breakage. Not a fresh review; dispatch with the findings list and fix commit range.
 subagent: true
 mainAgent: false
-model: inherit
 tools:
   - view_file
   - list_dir

@@ -12,6 +12,8 @@ the policy.
 
 Inputs:
 - BUNDLE: absolute path of the bundle directory.
+- FILES: absolute path of every file under BUNDLE. A file that is there but
+  not listed, or listed but not there, is a MISSED line.
 - PUBLIC_REPOS: list of repository names or URLs your human partner said are
   public (may be empty).
 - PROPRIETARY: list of terms your human partner named as proprietary (may be

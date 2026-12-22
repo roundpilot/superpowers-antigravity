@@ -112,7 +112,6 @@ check_E6() {
 }
 check_E7() {
   local ep=skills/executing-plans/SKILL.md
-  [ "$(tr -s '[:space:]' ' ' < "$ROOT/$ep" | grep -cF 'most capable')" = 0 ] || problem "$ep says 'most capable' (joined lines)"
   local sdd=skills/subagent-driven-development/SKILL.md s
   for s in '**Narration:**' 'Partner chose inline, or no subagent tool?' '**vs. Executing Plans (inline):**' \
     '- Both run in this session, share the same plan workspace and ledger, and never pause between tasks' \
@@ -132,8 +131,7 @@ check_E7() {
     'Final: Ruling: <behavior the reviewer set aside>' '{DEFERRED_MINORS}'; do must_have "$refs/final-review.md" "$s"; done
   for s in 'RequestFeedback: false' \
     'It asks for nothing: superpowers:finishing-a-development-branch presents the choices.'; do must_have "$refs/finish.md" "$s"; done
-  [ "$(cat "$ROOT/$sdd" "$ROOT/$refs"/*.md | tr -s '[:space:]' ' ' | grep -cF 'most capable')" = 0 ] || problem "$sdd or its references say 'most capable' (joined lines)"
-  verdict E7 "executors keep their restored lines and ledger strings and never say 'most capable'"
+  verdict E7 "executors keep their restored lines and ledger strings"
 }
 check_E9() {
   local t
@@ -144,10 +142,6 @@ check_E9() {
 check_E10() {
   must_lack skills 'using-superpowers/references'
   verdict E10 'no using-superpowers/references under skills/'
-}
-check_E15() {
-  must_lack skills/subagent-driven-development '`Model` key'
-  verdict E15 'SDD never tiers by a per-dispatch Model key (S3.4 variant-files)'
 }
 check_E16() {
   local f r
@@ -166,6 +160,20 @@ check_E17() {
     must_lack "$f" 'update_steps'
   done
   verdict E17 'both executors mirror tasks to a step checklist tool, unnamed and display only'
+}
+check_E18() {
+  local d=skills/subagent-driven-development f s
+  for s in 'Use the least powerful model that can handle each role to conserve cost and increase speed.' \
+    'capable available model, not the session default.' '**Always specify the model explicitly when dispatching a subagent.**' \
+    'Use a mid-tier model as the' 'the model is the `Model` argument of `invoke_subagent`'; do must_have "$d/SKILL.md" "$s"; done
+  for f in implementer-prompt.md spec-reviewer-prompt.md code-quality-reviewer-prompt.md re-review-prompt.md; do
+    must_have "$d/$f" 'Model: "<REQUIRED: per SKILL.md Model Selection>"'
+  done
+  must_have "$d/references/final-review.md" 'on the most capable available model'
+  must_have skills/executing-plans/SKILL.md 'on the most capable available model'
+  must_have skills/writing-plans/SKILL.md 'one fresh reviewer on the most capable model'
+  for f in $d/SKILL.md skills/executing-plans/SKILL.md; do must_have "$f" 'is Gemini Neon (High), else Gemini Carbon (High), not `pro`'; done
+  verdict E18 "model selection is upstream's, with a Model on every dispatch"
 }
 
 CHECKS=$(declare -F | sed 's/^declare -f //' | grep -E '^check_E[0-9]+$' | sort -t E -k2,2n)

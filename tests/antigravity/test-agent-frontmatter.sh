@@ -19,6 +19,7 @@ FAILURES=0
 # The policy. Later tasks extend these arrays in the same form. VARIANTS (the tier
 # variants of the implementer, spec D5 fallback) are v=base pairs; check_5_implementer and check_7a read them.
 POLICY_KEYS=(name description subagent mainAgent model tools)
+NO_MODEL=(implementer spec-reviewer code-reviewer re-reviewer final-reviewer)
 WRITE_AGENTS=(implementer bundle-scrubber)  # bundle-scrubber: rewrites files inside BUNDLE (S3.6)
 WRITE_AGENTS+=(implementer-flash implementer-pro)  # tier variants of implementer (S3.4)
 DISPATCH_AGENTS=()
@@ -41,9 +42,10 @@ NEGATIVE_FIXTURES=(
   "mainAgent true|re-reviewer.md|set|mainAgent: true|mainAgent must be false"
   "misspelled TypeName|skills/subagent-driven-development/spec-reviewer-prompt.md|sub|TypeName: \"spec-reviewer\"=>TypeName: \"spec-reviwer\"|unknown TypeName 'spec-reviwer' under skills/ (7e)"
   "final-reviewer byte|final-reviewer.md|byte|x|not code-reviewer.md minus its SDD section (7b)"
+  "model line on a choosable agent|spec-reviewer.md|key|model: inherit|must not set model:"
   "scrubber shell|bundle-scrubber.md|tool|run_command|bundle-scrubber.md: must not list run_command (S3.6)"
   "changed variant byte|implementer-pro.md|byte|x|differs from implementer.md beyond name/description/model/hidden (7a)"
-  "README tier drift|re-reviewer.md|set|model: pro|README Bundled agents table"
+  "README tier drift|session-analyst.md|set|model: pro|README Bundled agents table"
 )
 
 fail() { echo "  [FAIL] $1"; FAILURES=$((FAILURES + 1)); }
@@ -264,7 +266,8 @@ check_1_shape() {
   return 0
 }
 
-# 2. name = filename, description present, model in inherit|flash|pro.
+# 2. name = filename, description present, model in inherit|flash|pro. A NO_MODEL agent has no
+# model: line, which would block a model chosen at dispatch; without it the default is inherit.
 check_2_identity() {
   local f="$1" base="${1##*/}" name desc model
   fm_load "$f"
@@ -274,6 +277,14 @@ check_2_identity() {
   if [ -n "$name" ]; then pass "$base: name present"; else fail "$base: missing name"; fi
   if [ -n "$desc" ]; then pass "$base: description present"; else fail "$base: missing description"; fi
   if [ "$name.md" = "$base" ]; then pass "$base: name matches filename"; else fail "$base: name '$name' != filename"; fi
+  if in_list "${base%.md}" "${NO_MODEL[@]}"; then
+    if in_list model ${FM_KEYS[@]+"${FM_KEYS[@]}"}; then
+      fail "$base: must not set model: (it blocks a model chosen at dispatch)"
+    else
+      pass "$base: no model: line, so a dispatch can choose the model"
+    fi
+    return 0
+  fi
   case "$model" in
     inherit|flash|pro) pass "$base: model '$model' valid" ;;
     *) fail "$base: model '$model' not in inherit|flash|pro" ;;
@@ -570,7 +581,7 @@ check_7e() {
 
 # 7(f). The README `### Bundled agents` table (the rows after that heading, blank lines
 # skipped, header and separator dropped) names exactly the stems of agents/*.md, and each
-# row's second column equals that agent's `model:`. README overrides the path (fixtures).
+# row's second column equals that agent's `model:`, or inherit without one. README overrides the path (fixtures).
 check_7f() {
   local root="$1" readme="${README:-$1/README.md}" line a t n state=0
   local rows=" " missing="" extra="" tier="" f
@@ -611,7 +622,7 @@ check_7f() {
       *" $n="*)
         t="${rows#* $n=}"; t="${t%% *}"
         fm_load "$f"; fm_get model
-        [ "$t" = "$FM_VALUE" ] || tier="$tier$n "
+        [ "$t" = "${FM_VALUE:-inherit}" ] || tier="$tier$n "
         ;;
       *) missing="$missing$n " ;;
     esac

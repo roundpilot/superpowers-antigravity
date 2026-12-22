@@ -2,7 +2,7 @@
 
 This role ships as the bundled `re-reviewer` agent (`agents/re-reviewer.md`).
 Fill and dispatch:
-`invoke_subagent(Subagents: [{TypeName: "re-reviewer", Role: "Re-review Task <N> fix round <R>", Prompt: <filled template>, Workspace: "inherit"}])`
+`invoke_subagent(Subagents: [{TypeName: "re-reviewer", Role: "Re-review Task <N> fix round <R>", Prompt: <filled template>, Workspace: "inherit", Model: "<REQUIRED: per SKILL.md Model Selection>"}])`
 
 ## Dynamic Prompt Template
 

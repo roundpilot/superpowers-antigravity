@@ -3,7 +3,6 @@ name: code-reviewer
 description: Reviews one task's code quality - architecture, tests, maintainability - with Critical/Important/Minor severity and file:line evidence. Read-only review; dispatch with the commit range and global constraints.
 subagent: true
 mainAgent: false
-model: inherit
 tools:
   - view_file
   - list_dir

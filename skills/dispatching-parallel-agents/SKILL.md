@@ -71,7 +71,7 @@ invoke_subagent(Subagents: [
   {TypeName: "self", Role: "Fix batch tests", Prompt: "Fix batch-completion-behavior.test.ts failures..."},
   {TypeName: "self", Role: "Fix race tests", Prompt: "Fix tool-approval-race-conditions.test.ts failures..."}
 ])
-// All three run concurrently via the Subagents array
+// All three run concurrently. If your tool takes one subagent per call, make all three calls in the same turn.
 ```
 
 **Workspace isolation:** Choose the right mode for each agent:

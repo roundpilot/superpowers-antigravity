@@ -87,6 +87,21 @@ else
   fail "SKILL.md exists"
 fi
 
+# --- the scrubber works without listing or search tools (fork) ------------
+scrubber_body="$(sed '1,/^tools:/d' "$REPO_ROOT/agents/bundle-scrubber.md" | sed '1,/^---/d')"
+if [ -z "$scrubber_body" ] || printf '%s\n' "$scrubber_body" | grep -qE 'find_by_name|list_dir|grep_search'; then
+  fail "bundle-scrubber's instructions need no listing or search tool"
+else
+  pass "bundle-scrubber's instructions need no listing or search tool"
+fi
+for prompt in scrub scrub-audit; do
+  if grep -q '^- FILES: ' "$SKILL_DIR/prompts/$prompt.md"; then
+    pass "prompts/$prompt.md takes FILES as an input"
+  else
+    fail "prompts/$prompt.md takes FILES as an input"
+  fi
+done
+
 # --- expected files -------------------------------------------------------
 expected_files=(
   references/redaction-policy.md

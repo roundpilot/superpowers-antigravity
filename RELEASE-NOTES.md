@@ -1,5 +1,34 @@
 # Superpowers Release Notes
 
+## v7.1.0.1 (2026-12-22)
+
+A fork hotfix on upstream v7.1.0. The manifest version stays 7.1.0.
+
+### Changes
+
+* Subagent-driven development now follows upstream's model selection rules, word for word.
+* The agent picks a cheap, standard or most capable model for every subagent.
+* Both executors send the final review to Gemini Neon, or Carbon without Neon.
+* If neither is offered, the final review runs on your session's model.
+* CLI 1.6.2 offers every Gemini model in Gemini sessions on personal accounts.
+
+### Fixes
+
+* `bundle-scrubber` works from a file list, without folder-listing or search tools.
+* The scrub audit reports files missing from that list.
+* The main agent recounts the scrub log's placeholders before each audit.
+
+### Platform Notes
+
+* CLI 1.6.2 no longer gives agents `list_dir`, `find_by_name` or `grep_search`.
+* On CLI 1.6.2 `flash` ran Gemini Hydrogen and `pro` ran Gemini Helium.
+* CLI 1.6.2 starts one subagent per call; parallel agents go in one turn.
+* Antigravity's docs rename the file tools to `read_file`, `write_file` and `edit_file`.
+* The old names still work in agent files on CLI 1.6.2.
+* The platform reference records CLI 1.6.2 and 2.0 2.42.0.
+
+---
+
 ## v7.1.0 (2026-12-14)
 
 ### Upstream v7.0.2 to v7.1.0 Sync

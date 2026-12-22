@@ -3,7 +3,6 @@ name: spec-reviewer
 description: Verifies one task's implementation matches its task text - reports Missing/Extra/Misunderstood with file:line evidence. Read-only review; dispatch with the task text and commit range.
 subagent: true
 mainAgent: false
-model: inherit
 tools:
   - view_file
   - list_dir

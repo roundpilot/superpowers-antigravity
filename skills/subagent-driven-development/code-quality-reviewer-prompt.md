@@ -11,6 +11,7 @@ invoke_subagent(Subagents: [{
   TypeName: "code-reviewer",
   Role: "Code quality reviewer for Task N",
   Prompt: <fill from code-reviewer.md's base dynamic template — per-task reviews leave out every whole-branch block>,
-  Workspace: "inherit"
+  Workspace: "inherit",
+  Model: "<REQUIRED: per SKILL.md Model Selection>"
 }])
 ```
